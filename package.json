@@ -12,6 +12,7 @@
 		"typecheck": "concurrently --raw \"npm run typecheck --prefix apps/web\""
 	},
 	"devDependencies": {
+		"@rolldown/binding-win32-x64-msvc": "^1.5.1",
 		"concurrently": "^10.0.6",
 		"knip": "^6.32.1"
 	},

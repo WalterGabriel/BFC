@@ -250,8 +250,6 @@ const serveProduction = async () => {
 		}
 	});
 
-	listen();
-
 	return async () => {};
 };
 
