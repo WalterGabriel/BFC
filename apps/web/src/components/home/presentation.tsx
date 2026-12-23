@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowLeft,
@@ -21,6 +21,11 @@ const serviceImages = [
 ];
 export function Presentation() {
   const [slide, setSlide] = useState(0);
+  const [serviceSlide, setServiceSlide] = useState(0);
+  const serviceTouchStart = useRef<number | null>(null);
+  const changeServiceSlide = (direction: 1 | -1) => {
+    setServiceSlide((current) => Math.max(0, Math.min(3, current + direction)));
+  };
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".header");
     const quoteButton = header?.querySelector<HTMLElement>(":scope > .button");
@@ -157,7 +162,25 @@ export function Presentation() {
               <p className="lead">
                 Vos établissements, vos événements, vos biens.
               </p>
-              <div className="services">
+              <div
+                className="services"
+                onTouchStart={(event) => {
+                  serviceTouchStart.current = event.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(event) => {
+                  const start = serviceTouchStart.current;
+                  const end = event.changedTouches[0]?.clientX;
+                  serviceTouchStart.current = null;
+                  if (start === null || end === undefined) return;
+                  const distance = end - start;
+                  if (Math.abs(distance) < 50) return;
+                  changeServiceSlide(distance < 0 ? 1 : -1);
+                }}
+              >
+                <div
+                  className="services-track"
+                  style={{ transform: `translateX(-${serviceSlide * 100}%)` }}
+                >
                 {[
                   [Users, "Sécurité événementielle"],
                   [Eye, "Surveillance et gardiennage"],
@@ -184,6 +207,7 @@ export function Presentation() {
                     </article>
                   );
                 })}
+                </div>
               </div>
             </div>
         </section>
@@ -305,10 +329,10 @@ export function Presentation() {
         <div className="footer-bottom">
           <span>© 2026 B.F.C. SÉCURITÉ PRIVÉE</span>
           <div>
-            <a href="https://bfc-securite-privee.fr/mentions-legales/">
+            <a href="/mentions-legales">
               Mentions légales
             </a>
-            <a href="https://bfc-securite-privee.fr/politique-de-confidentialite-2/">
+            <a href="/politique-de-confidentialite">
               Politique de confidentialité
             </a>
           </div>

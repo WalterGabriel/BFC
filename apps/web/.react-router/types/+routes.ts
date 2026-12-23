@@ -14,6 +14,12 @@ type Pages = {
   "/": {
     params: {};
   };
+  "/mentions-legales": {
+    params: {};
+  };
+  "/politique-de-confidentialite": {
+    params: {};
+  };
   "/sitemap.xml": {
     params: {};
   };
@@ -36,11 +42,19 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/sitemap.xml" | "/robots.txt" | "/llms.txt" | "/api/health" | "/api/*";
+    page: "/" | "/mentions-legales" | "/politique-de-confidentialite" | "/sitemap.xml" | "/robots.txt" | "/llms.txt" | "/api/health" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
     page: | "/";
+  };
+  "routes/mentions-legales.tsx": | {
+    id: "routes/mentions-legales";
+    page: | "/mentions-legales";
+  };
+  "routes/politique-de-confidentialite.tsx": | {
+    id: "routes/politique-de-confidentialite";
+    page: | "/politique-de-confidentialite";
   };
   "routes/sitemap.xml.ts": | {
     id: "routes/sitemap.xml";
@@ -67,6 +81,8 @@ type RouteFiles = {
 type RouteModules = {
   "root": typeof import("./src/root.tsx");
   "routes/home": typeof import("./src/routes/home.tsx");
+  "routes/mentions-legales": typeof import("./src/routes/mentions-legales.tsx");
+  "routes/politique-de-confidentialite": typeof import("./src/routes/politique-de-confidentialite.tsx");
   "routes/sitemap.xml": typeof import("./src/routes/sitemap.xml.ts");
   "routes/robots.txt": typeof import("./src/routes/robots.txt.ts");
   "routes/generated-llms.txt": typeof import("./src/routes/generated-llms.txt.ts");
