@@ -10,9 +10,15 @@ import {
   KeyRound,
   Flame,
 } from "lucide-react";
-const photo =
-  "https://images.hostinger.com/4ea44fef-fdf9-474e-83d5-c016511fd9dc/0ad6d98e-51f9-4b0c-8f2b-90731b04982e.png";
+const photo = "/images/landing_page_background.png";
 const labels = ["Présentation", "Nos services", "Notre approche", "Contact"];
+const sectionIds = ["presentation", "services", "approche", "contact"];
+const serviceImages = [
+  "/images/card_service_evennentiel.jpeg",
+  "/images/card_service_gardiennage.jpg",
+  "/images/card_service_controle-acces.png",
+  "/images/card_service_securite-incendie.jpeg",
+];
 export function Presentation() {
   const [slide, setSlide] = useState(0);
   useEffect(() => {
@@ -47,8 +53,8 @@ export function Presentation() {
       toggle.setAttribute("aria-expanded", "false");
     };
     toggle.addEventListener("click", () => {
-      const isOpen = navigation.style.display === "block";
-      navigation.style.display = isOpen ? "none" : "block";
+      const isOpen = navigation.style.display === "flex";
+      navigation.style.display = isOpen ? "none" : "flex";
       header.classList.toggle("mobile-menu-open", !isOpen);
       toggle.setAttribute("aria-expanded", String(!isOpen));
     });
@@ -65,7 +71,7 @@ export function Presentation() {
   return (
     <>
       <header className="header">
-        <a className="brand" href="#" onClick={() => setSlide(0)}>
+        <a className="brand" href="#presentation">
           <ShieldCheck size={38} />
           <span>
             B.F.C.<small>SÉCURITÉ PRIVÉE</small>
@@ -75,8 +81,7 @@ export function Presentation() {
           {labels.map((label, i) => (
             <button
               key={label}
-              className={slide === i ? "selected" : ""}
-              onClick={() => setSlide(i)}
+              onClick={() => document.getElementById(sectionIds[i])?.scrollIntoView({ behavior: "smooth" })}
             >
               {label}
             </button>
@@ -89,24 +94,12 @@ export function Presentation() {
           Demander un devis <ArrowRight size={16} />
         </a>
       </header>
-      <main
-        className="presentation"
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") setSlide((slide + 1) % 4);
-          if (e.key === "ArrowLeft") setSlide((slide + 3) % 4);
-        }}
-      >
+      <main className="presentation">
         <div className="eyebrow">
           <span /> HÉRICOURT · BOURGOGNE-FRANCHE-COMTÉ{" "}
           <span className="edition">PROTECTION & EXIGENCE</span>
         </div>
-        <section
-          className={slide === 0 ? "slide landing-slide" : "slide"}
-          key={slide}
-          aria-label={labels[slide]}
-        >
-          {slide === 0 && (
-            <>
+        <section id="presentation" className="slide landing-slide page-section" aria-label="Présentation">
               <div className="intro">
                 <p className="kicker">01 / UNE ENTREPRISE À TAILLE HUMAINE</p>
                 <h1>
@@ -131,10 +124,10 @@ export function Presentation() {
                   constante portée à la qualité de nos prestations.
                 </p>
                 <div className="actions">
-                  <button className="button" onClick={() => setSlide(1)}>
+                  <button className="button" onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}>
                     Découvrir nos services <ArrowRight size={18} />
                   </button>
-                  <button className="text-button" onClick={() => setSlide(2)}>
+                  <button className="text-button" onClick={() => document.getElementById("approche")?.scrollIntoView({ behavior: "smooth" })}>
                     Notre approche ↗
                   </button>
                 </div>
@@ -153,9 +146,8 @@ export function Presentation() {
                   <span> B.F.C. / 01</span>
                 </figcaption>
               </figure>
-            </>
-          )}
-          {slide === 1 && (
+        </section>
+        <section id="services" className="slide page-section" aria-label="Nos services">
             <div className="wide">
               <p className="kicker">02 / NOS DOMAINES D’INTERVENTION</p>
               <h1>
@@ -174,7 +166,10 @@ export function Presentation() {
                 ].map(([Icon, title], i) => {
                   const I = Icon as typeof Users;
                   return (
-                    <article key={String(title)}>
+                    <article
+                      key={String(title)}
+                      style={{ backgroundImage: `url("${serviceImages[i]}")` }}
+                    >
                       <span className="kicker">0{i + 1}</span>
                       <I size={30} />
                       <h2>{String(title)}</h2>
@@ -191,8 +186,8 @@ export function Presentation() {
                 })}
               </div>
             </div>
-          )}
-          {slide === 2 && (
+        </section>
+        <section id="approche" className="slide page-section" aria-label="Notre approche">
             <div className="wide">
               <p className="kicker">03 / NOTRE APPROCHE</p>
               <h1>
@@ -228,8 +223,8 @@ export function Presentation() {
                 fiabilité.
               </p>
             </div>
-          )}
-          {slide === 3 && (
+        </section>
+        <section id="contact" className="slide page-section" aria-label="Contact">
             <div className="wide contact">
               <p className="kicker">04 / CONTACT PROFESSIONNEL</p>
               <h1>
@@ -258,7 +253,6 @@ export function Presentation() {
                 Demander un devis personnalisé <ArrowRight size={18} />
               </a>
             </div>
-          )}
         </section>
         <div className="slide-controls">
           <div className="slide-index">
