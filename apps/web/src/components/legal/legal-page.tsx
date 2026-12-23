@@ -1,4 +1,6 @@
 import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+import { openMailto } from "@/lib/contact-links";
 
 type Section = {
   title: string;
@@ -16,7 +18,9 @@ type LegalPageProps = {
 export function LegalPage({ eyebrow, title, intro, sections, updated }: LegalPageProps) {
   return (
     <>
-      <header className="header legal-header">
+      <>
+        <SiteHeader />
+        <header className="legal-header" style={{ display: "none" }}>
         <a className="brand" href="/" aria-label="B.F.C. Sécurité Privée — Accueil">
           <ShieldCheck size={38} />
           <span>B.F.C.<small>SÉCURITÉ PRIVÉE</small></span>
@@ -24,7 +28,8 @@ export function LegalPage({ eyebrow, title, intro, sections, updated }: LegalPag
         <a className="button" href="/">
           Retour à l’accueil <ArrowLeft size={16} />
         </a>
-      </header>
+        </header>
+      </>
 
       <main className="legal-page">
         <div className="legal-hero">
@@ -75,5 +80,5 @@ export function LegalPage({ eyebrow, title, intro, sections, updated }: LegalPag
 }
 
 export function MailLink() {
-  return <a href="mailto:direction@bfc-securite-privee.fr">direction@bfc-securite-privee.fr</a>;
+  return <a href="mailto:direction@bfc-securite-privee.fr" target="_blank" rel="noopener noreferrer" onClick={openMailto}>direction@bfc-securite-privee.fr</a>;
 }

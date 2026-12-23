@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { openMailto } from "@/lib/contact-links";
 import {
   ArrowRight,
   ArrowLeft,
@@ -9,6 +10,7 @@ import {
   Eye,
   KeyRound,
   Flame,
+  ArrowUpRight,
 } from "lucide-react";
 const photo = "/images/landing_page_background.png";
 const labels = ["Présentation", "Nos services", "Notre approche", "Contact"];
@@ -18,6 +20,12 @@ const serviceImages = [
   "/images/card_service_gardiennage.jpg",
   "/images/card_service_controle-acces.png",
   "/images/card_service_securite-incendie.jpeg",
+];
+const serviceDetailIds = [
+  "securite-evenementielle-title",
+  "surveillance-gardiennage-title",
+  "ingenierie-conseil-title",
+  "securite-incendie-title",
 ];
 export function Presentation() {
   const [slide, setSlide] = useState(0);
@@ -86,7 +94,11 @@ export function Presentation() {
           {labels.map((label, i) => (
             <button
               key={label}
-              onClick={() => document.getElementById(sectionIds[i])?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() =>
+                document
+                  .getElementById(sectionIds[i])
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
             >
               {label}
             </button>
@@ -95,6 +107,9 @@ export function Presentation() {
         <a
           className="button"
           href="mailto:direction@bfc-securite-privee.fr?subject=Demande%20de%20devis%20personnalis%C3%A9"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={openMailto}
         >
           Demander un devis <ArrowRight size={16} />
         </a>
@@ -104,88 +119,132 @@ export function Presentation() {
           <span /> HÉRICOURT · BOURGOGNE-FRANCHE-COMTÉ{" "}
           <span className="edition">PROTECTION & EXIGENCE</span>
         </div>
-        <section id="presentation" className="slide landing-slide page-section" aria-label="Présentation">
-              <div className="intro">
-                <p className="kicker">01 / UNE ENTREPRISE À TAILLE HUMAINE</p>
-                <h1>
-                  Votre sécurité mérite
-                  <br />
-                  <em>notre exigence.</em>
-                </h1>
-                <p className="lead">
-                  La qualité avant la quantité.
-                  <br />
-                  L’exigence au service de votre sécurité.
-                </p>
-                <p>
-                  Implantée à Héricourt, en Bourgogne-Franche-Comté, B.F.C.
-                  Sécurité Privée vous accompagne dans la protection de vos
-                  établissements, de vos événements et de vos biens. Entreprise
-                  à taille humaine, nous faisons le choix de l’exigence et de la
-                  qualité. Nos agents sont sélectionnés avec rigueur pour leurs
-                  qualifications, leur professionnalisme, leur savoir-être et
-                  leur fiabilité. Notre engagement repose sur la rigueur
-                  opérationnelle, la proximité avec nos clients et une attention
-                  constante portée à la qualité de nos prestations.
-                </p>
-                <div className="actions">
-                  <button className="button" onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}>
-                    Découvrir nos services <ArrowRight size={18} />
-                  </button>
-                  <button className="text-button" onClick={() => document.getElementById("approche")?.scrollIntoView({ behavior: "smooth" })}>
-                    Notre approche ↗
-                  </button>
-                </div>
-                <div className="proof">
-                  <ShieldCheck size={22} />
-                  <span>Rigueur opérationnelle · Proximité · Qualité</span>
-                </div>
-              </div>
-              <figure className="exhibit">
-                <img
-                  src={photo}
-                  alt="Agents de sécurité devant un bâtiment moderne de nuit"
-                />
-                <figcaption>
-                  <span>PRÉSENCE. VIGILANCE. CONFIANCE.</span>
-                  <span> B.F.C. / 01</span>
-                </figcaption>
-              </figure>
-        </section>
-        <section id="services" className="slide page-section" aria-label="Nos services">
-            <div className="wide">
-              <p className="kicker">02 / NOS DOMAINES D’INTERVENTION</p>
-              <h1>
-                Une protection adaptée
-                <br />à <em>vos besoins.</em>
-              </h1>
-              <p className="lead">
-                Vos établissements, vos événements, vos biens.
-              </p>
-              <div
-                className="services"
-                onTouchStart={(event) => {
-                  serviceTouchStart.current = event.touches[0]?.clientX ?? null;
-                }}
-                onTouchEnd={(event) => {
-                  const start = serviceTouchStart.current;
-                  const end = event.changedTouches[0]?.clientX;
-                  serviceTouchStart.current = null;
-                  if (start === null || end === undefined) return;
-                  const distance = end - start;
-                  if (Math.abs(distance) < 50) return;
-                  changeServiceSlide(distance < 0 ? 1 : -1);
-                }}
+        <section
+          id="presentation"
+          className="slide landing-slide page-section"
+          aria-label="Présentation"
+        >
+          <div className="intro">
+            <p className="kicker">01 / UNE ENTREPRISE À TAILLE HUMAINE</p>
+            <h1>
+              Votre sécurité mérite
+              <br />
+              <em>notre exigence.</em>
+            </h1>
+            <p className="lead">
+              La qualité avant la quantité.
+              <br />
+              L’exigence au service de votre sécurité.
+            </p>
+            <p>
+              Implantée à Héricourt, en Bourgogne-Franche-Comté, B.F.C. Sécurité
+              Privée vous accompagne dans la protection de vos établissements,
+              de vos événements et de vos biens. Entreprise à taille humaine,
+              nous faisons le choix de l’exigence et de la qualité. Nos agents
+              sont sélectionnés avec rigueur pour leurs qualifications, leur
+              professionnalisme, leur savoir-être et leur fiabilité. Notre
+              engagement repose sur la rigueur opérationnelle, la proximité avec
+              nos clients et une attention constante portée à la qualité de nos
+              prestations.
+            </p>
+            <div className="actions">
+              <button
+                className="text-button"
+                onClick={() =>
+                  document
+                    .getElementById("services")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
               >
-                <div
-                  className="services-track"
-                  style={{ transform: `translateX(-${serviceSlide * 100}%)` }}
-                >
+                Découvrir nos services ↗
+              </button>
+              <button
+                className="text-button"
+                onClick={() =>
+                  document
+                    .getElementById("approche")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+              >
+                Notre approche ↗
+              </button>
+            </div>
+            <div className="proof">
+              <ShieldCheck size={22} />
+              <span>Rigueur opérationnelle · Proximité · Qualité</span>
+            </div>
+          </div>
+          <figure className="exhibit">
+            <img
+              src={photo}
+              alt="Agents de sécurité devant un bâtiment moderne de nuit"
+            />
+            <figcaption>
+              <span>PRÉSENCE. VIGILANCE. CONFIANCE.</span>
+              <span> B.F.C. / 01</span>
+            </figcaption>
+          </figure>
+        </section>
+        <section
+          id="services"
+          className="slide page-section"
+          aria-label="Nos services"
+        >
+          <div className="wide">
+            <p className="kicker">02 / NOS DOMAINES D’INTERVENTION</p>
+            <h1>
+              Une protection adaptée
+              <br />à <em>vos besoins.</em>
+            </h1>
+            <p className="lead">
+              Vos établissements, vos événements, vos biens.
+            </p>
+            <div className="services-intro">
+              <p>
+                Chaque environnement présente des risques spécifiques. Chaque
+                dispositif de sécurité doit faire l’objet d’une réflexion
+                professionnelle approfondie.
+              </p>
+              <p>
+                Notre expertise nous permet de concevoir et de dimensionner des
+                dispositifs de sécurité cohérents et proportionnés aux risques
+                identifiés, en déterminant les effectifs nécessaires, les
+                qualifications requises et les moyens matériels, techniques,
+                technologiques et organisationnels adaptés.
+              </p>
+            </div>
+            {false && (
+              <a className="services-detail-link text-button" href="/services">
+                Découvrir le détail de nos services ↗
+              </a>
+            )}
+            <div
+              className="services"
+              onTouchStart={(event) => {
+                serviceTouchStart.current = event.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(event) => {
+                const start = serviceTouchStart.current;
+                const end = event.changedTouches[0]?.clientX;
+                serviceTouchStart.current = null;
+                if (start === null || end === undefined) return;
+                const distance = end - start;
+                if (Math.abs(distance) < 50) return;
+                changeServiceSlide(distance < 0 ? 1 : -1);
+              }}
+            >
+              <div
+                className="services-track"
+                style={{ transform: `translateX(-${serviceSlide * 100}%)` }}
+              >
                 {[
                   [Users, "Sécurité événementielle"],
-                  [Eye, "Surveillance et gardiennage"],
-                  [KeyRound, "Sûreté et contrôle d’accès"],
-                  [Flame, "Sécurité incendie (SSIAP)"],
+                  [Eye, "Surveillance humaine et gardiennage"],
+                  [KeyRound, "Ingénierie et conseil en sécurité"],
+                  [
+                    Flame,
+                    "Sécurité incendie et assistance à personnes (SSIAP)",
+                  ],
                 ].map(([Icon, title], i) => {
                   const I = Icon as typeof Users;
                   return (
@@ -196,87 +255,112 @@ export function Presentation() {
                       <span className="kicker">0{i + 1}</span>
                       <I size={30} />
                       <h2>{String(title)}</h2>
+                      <div className="service-card-actions">
                       <a
                         href={
                           "mailto:direction@bfc-securite-privee.fr?subject=" +
                           encodeURIComponent(String(title))
                         }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={openMailto}
                       >
                         Échanger sur votre besoin <ArrowRight size={16} />
                       </a>
+                      <a
+                        className="service-detail-card-link"
+                        href={`/services#${serviceDetailIds[i]}`}
+                      >
+                        En savoir plus <ArrowUpRight size={16} />
+                      </a>
+                      </div>
                     </article>
                   );
                 })}
-                </div>
               </div>
             </div>
+          </div>
         </section>
-        <section id="approche" className="slide page-section" aria-label="Notre approche">
-            <div className="wide">
-              <p className="kicker">03 / NOTRE APPROCHE</p>
-              <h1>
-                La sécurité
-                <br />
-                <em>ne s’improvise pas.</em>
-              </h1>
-              <p>
-                Elle s’analyse, se conçoit, se dimensionne, se prépare,
-                s’organise et se contrôle.
-              </p>
-              <div className="method">
-                {[
-                  "Analyse des besoins|Compréhension des attentes, de l’environnement, des contraintes d’exploitation et des exigences réglementaires.",
-                  "Analyse des risques|Identification et hiérarchisation des menaces, des risques et des vulnérabilités.",
-                  "Conception et dimensionnement|Un dispositif proportionné aux risques, avec les effectifs, qualifications et moyens adaptés.",
-                  "Préparation et organisation|Sélection des personnels, planification, consignes, équipements et briefing des équipes.",
-                  "Déploiement et pilotage opérationnel|Encadrement, coordination et supervision des missions, adaptation aux conditions d’exploitation.",
-                  "Contrôle qualité et amélioration continue|Traçabilité, audits, retours d’expérience et actions correctives.",
-                ].map((s, i) => (
-                  <article key={s}>
-                    <span>0{i + 1}</span>
-                    <div>
-                      <h2>{s.split("|")[0]}</h2>
-                      <p>{s.split("|")[1]}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <p className="note">
-                Nos agents sont sélectionnés avec rigueur pour leurs
-                qualifications, leur professionnalisme, leur savoir-être et leur
-                fiabilité.
-              </p>
+        <section
+          id="approche"
+          className="slide page-section"
+          aria-label="Notre approche"
+        >
+          <div className="wide">
+            <p className="kicker">03 / NOTRE APPROCHE</p>
+            <h1>
+              La sécurité
+              <br />
+              <em>ne s’improvise pas.</em>
+            </h1>
+            <p>
+              Elle s’analyse, se conçoit, se dimensionne, se prépare, s’organise
+              et se contrôle.
+            </p>
+            <div className="method">
+              {[
+                "Analyse des besoins|Compréhension des attentes, de l’environnement, des contraintes d’exploitation et des exigences réglementaires.",
+                "Analyse des risques|Identification et hiérarchisation des menaces, des risques et des vulnérabilités.",
+                "Conception et dimensionnement|Un dispositif proportionné aux risques, avec les effectifs, qualifications et moyens adaptés.",
+                "Préparation et organisation|Sélection des personnels, planification, consignes, équipements et briefing des équipes.",
+                "Déploiement et pilotage opérationnel|Encadrement, coordination et supervision des missions, adaptation aux conditions d’exploitation.",
+                "Contrôle qualité et amélioration continue|Traçabilité, audits, retours d’expérience et actions correctives.",
+              ].map((s, i) => (
+                <article key={s}>
+                  <span>0{i + 1}</span>
+                  <div>
+                    <h2>{s.split("|")[0]}</h2>
+                    <p>{s.split("|")[1]}</p>
+                  </div>
+                </article>
+              ))}
             </div>
+            <p className="note">
+              Nos agents sont sélectionnés avec rigueur pour leurs
+              qualifications, leur professionnalisme, leur savoir-être et leur
+              fiabilité.
+            </p>
+          </div>
         </section>
-        <section id="contact" className="slide page-section" aria-label="Contact">
-            <div className="wide contact">
-              <p className="kicker">04 / CONTACT PROFESSIONNEL</p>
-              <h1>
-                Parlons de
-                <br />
-                <em>votre sécurité.</em>
-              </h1>
-              <p className="lead">
-                Chaque mission commence par une compréhension précise de vos
-                besoins.
-              </p>
-              <a
-                className="contact-link"
-                href="mailto:direction@bfc-securite-privee.fr"
-              >
-                <Mail /> direction@bfc-securite-privee.fr <ArrowRight />
-              </a>
-              <p>
-                <MapPin size={18} /> Héricourt (70400) – Bourgogne-Franche-Comté
-              </p>
-              <p>Rendez-vous professionnels uniquement sur demande.</p>
-              <a
-                className="button"
-                href="mailto:direction@bfc-securite-privee.fr?subject=Demande%20de%20devis%20personnalis%C3%A9"
-              >
-                Demander un devis personnalisé <ArrowRight size={18} />
-              </a>
-            </div>
+        <section
+          id="contact"
+          className="slide page-section"
+          aria-label="Contact"
+        >
+          <div className="wide contact">
+            <p className="kicker">04 / CONTACT PROFESSIONNEL</p>
+            <h1>
+              Parlons de
+              <br />
+              <em>votre sécurité.</em>
+            </h1>
+            <p className="lead">
+              Chaque mission commence par une compréhension précise de vos
+              besoins.
+            </p>
+            <a
+              className="contact-link"
+              href="mailto:direction@bfc-securite-privee.fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={openMailto}
+            >
+              <Mail /> direction@bfc-securite-privee.fr <ArrowRight />
+            </a>
+            <p>
+              <MapPin size={18} /> Héricourt (70400) – Bourgogne-Franche-Comté
+            </p>
+            <p>Rendez-vous professionnels uniquement sur demande.</p>
+            <a
+              className="button"
+              href="mailto:direction@bfc-securite-privee.fr?subject=Demande%20de%20devis%20personnalis%C3%A9"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={openMailto}
+            >
+              Demander un devis personnalisé <ArrowRight size={18} />
+            </a>
+          </div>
         </section>
         <div className="slide-controls">
           <div className="slide-index">
@@ -329,9 +413,7 @@ export function Presentation() {
         <div className="footer-bottom">
           <span>© 2026 B.F.C. SÉCURITÉ PRIVÉE</span>
           <div>
-            <a href="/mentions-legales">
-              Mentions légales
-            </a>
+            <a href="/mentions-legales">Mentions légales</a>
             <a href="/politique-de-confidentialite">
               Politique de confidentialité
             </a>

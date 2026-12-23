@@ -6,6 +6,14 @@
 
 const digitsOnly = (value: string) => value.replace(/\D/g, '');
 
+import type { MouseEvent } from 'react';
+
+/** Opens a mail client without replacing the current website tab. */
+export const openMailto = (event: MouseEvent<HTMLAnchorElement>): void => {
+	event.preventDefault();
+	window.open(event.currentTarget.href, '_blank', 'noopener,noreferrer');
+};
+
 /** `telHref('+370 612 34567')` → `"tel:+37061234567"` */
 export const telHref = (phone: string): string => {
 	const isInternational = phone.trim().startsWith('+');
