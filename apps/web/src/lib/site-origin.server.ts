@@ -1,4 +1,25 @@
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '0.0.0.0', '[::1]']);
+const BUILD_ORIGIN = import.meta.env.PUBLIC_SITE_ORIGIN?.trim() || 'https://www.bfc-securite-privee.fr';
+
+const configuredOrigin = (): string | undefined => {
+	const value = BUILD_ORIGIN;
+
+	if (!value) {
+		return undefined;
+	}
+
+	try {
+		const url = new URL(value);
+
+		if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+			return undefined;
+		}
+
+		return url.origin;
+	} catch {
+		return undefined;
+	}
+};
 
 /**
  * The public origin of this site, e.g. `https://example.com`. Use it for
@@ -16,6 +37,12 @@ const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '0.0.0.0', '[::1]']);
  * matter.
  */
 export const siteOrigin = (request: Request): string => {
+	const origin = configuredOrigin();
+
+	if (origin) {
+		return origin;
+	}
+
 	const { host, hostname } = new URL(request.url);
 
 	return `${LOCAL_HOSTNAMES.has(hostname) ? 'http' : 'https'}://${host}`;

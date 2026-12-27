@@ -13,6 +13,8 @@ import { siteOrigin } from "@/lib/site-origin.server";
 import { aiReadinessEnabled } from "virtual:horizons-ai-readiness";
 import { HorizonsPreviewScripts } from "./horizons-preview-scripts";
 
+const BUILD_SITE_ORIGIN = import.meta.env.PUBLIC_SITE_ORIGIN?.trim() || "https://www.bfc-securite-privee.fr";
+
 export const links: Route.LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet, precedence: "default" },
   { rel: "icon", href: "/favicon.webp", type: "image/webp" },
@@ -37,7 +39,7 @@ export const links: Route.LinksFunction = () => [
  * export cannot see loader data at all, so both have to travel this way.
  */
 export function loader({ request }: Route.LoaderArgs) {
-  const origin = siteOrigin(request);
+	const origin = BUILD_SITE_ORIGIN || siteOrigin(request);
 
   return data(
     { origin },
@@ -52,14 +54,6 @@ export function loader({ request }: Route.LoaderArgs) {
       },
     },
   );
-}
-
-/**
- * A page route that exports `headers` replaces this one, so merge `parentHeaders`
- * there rather than returning only that route's own headers.
- */
-export function headers({ loaderHeaders }: Route.HeadersArgs) {
-  return loaderHeaders;
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {

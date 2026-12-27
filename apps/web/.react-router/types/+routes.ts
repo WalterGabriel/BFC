@@ -29,23 +29,12 @@ type Pages = {
   "/robots.txt": {
     params: {};
   };
-  "/llms.txt": {
-    params: {};
-  };
-  "/api/health": {
-    params: {};
-  };
-  "/api/*": {
-    params: {
-      "*": string;
-    };
-  };
 };
 
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/services" | "/mentions-legales" | "/politique-de-confidentialite" | "/sitemap.xml" | "/robots.txt" | "/llms.txt" | "/api/health" | "/api/*";
+    page: "/" | "/services" | "/mentions-legales" | "/politique-de-confidentialite" | "/sitemap.xml" | "/robots.txt";
   };
   "routes/home.tsx": | {
     id: "routes/home";
@@ -71,18 +60,6 @@ type RouteFiles = {
     id: "routes/robots.txt";
     page: | "/robots.txt";
   };
-  "routes/generated-llms.txt.ts": | {
-    id: "routes/generated-llms.txt";
-    page: | "/llms.txt";
-  };
-  "routes/api.health.ts": | {
-    id: "routes/api.health";
-    page: | "/api/health";
-  };
-  "routes/api.$.ts": | {
-    id: "routes/api.$";
-    page: | "/api/*";
-  };
 };
 
 type RouteModules = {
@@ -93,7 +70,4 @@ type RouteModules = {
   "routes/politique-de-confidentialite": typeof import("./src/routes/politique-de-confidentialite.tsx");
   "routes/sitemap.xml": typeof import("./src/routes/sitemap.xml.ts");
   "routes/robots.txt": typeof import("./src/routes/robots.txt.ts");
-  "routes/generated-llms.txt": typeof import("./src/routes/generated-llms.txt.ts");
-  "routes/api.health": typeof import("./src/routes/api.health.ts");
-  "routes/api.$": typeof import("./src/routes/api.$.ts");
 };
