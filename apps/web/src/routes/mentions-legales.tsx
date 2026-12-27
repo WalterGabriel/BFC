@@ -1,6 +1,7 @@
 import type { Route } from "./+types/mentions-legales";
 import { LegalPage, MailLink } from "@/components/legal/legal-page";
 import { seo } from "@/lib/seo";
+import { sitePath } from "@/lib/site-path";
 
 export function meta({ matches, location }: Route.MetaArgs) {
   return seo({ matches, location }, {
@@ -21,7 +22,7 @@ export default function MentionsLegales() {
       { title: "Hébergement du site Internet", content: <p>OVH SAS – OVHcloud<br />2 rue Kellermann<br />59100 Roubaix – France.<br />Téléphone : 1007<br /><a href="https://www.ovhcloud.com">www.ovhcloud.com</a></p> },
       { title: "Propriété intellectuelle", content: <p>Les textes, logos, photographies, illustrations et éléments graphiques présents sur ce site sont protégés dans les conditions prévues par le Code de la propriété intellectuelle. Toute reproduction ou utilisation non autorisée des éléments protégés est interdite, sous réserve des exceptions prévues par la loi.</p> },
       { title: "Responsabilité", content: <p>Les informations présentées sur ce site ont un caractère informatif et ne constituent pas un engagement contractuel. Les prestations proposées font l’objet d’un devis personnalisé, établi en fonction des besoins du client et des caractéristiques de la mission.</p> },
-      { title: "Protection des données personnelles", content: <p>Pour toute question relative au traitement des données personnelles ou à l’exercice de vos droits, vous pouvez contacter B.F.C. Sécurité Privée à l’adresse suivante : <MailLink />. Pour davantage d’informations, veuillez consulter notre <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p> },
+      { title: "Protection des données personnelles", content: <p>Pour toute question relative au traitement des données personnelles ou à l’exercice de vos droits, vous pouvez contacter B.F.C. Sécurité Privée à l’adresse suivante : <MailLink />. Pour davantage d’informations, veuillez consulter notre <a href={sitePath("/politique-de-confidentialite")}>politique de confidentialité</a>.</p> },
       { title: "Droit applicable", content: <p>Le présent site Internet est soumis au droit français.</p> },
     ]}
   />;

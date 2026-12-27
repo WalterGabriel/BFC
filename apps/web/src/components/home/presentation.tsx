@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { openMailto } from "@/lib/contact-links";
+import { sitePath } from "@/lib/site-path";
 import {
   ArrowRight,
   ArrowLeft,
@@ -12,14 +13,14 @@ import {
   Flame,
   ArrowUpRight,
 } from "lucide-react";
-const photo = "/images/landing_page_background.png";
+const photo = sitePath("/images/landing_page_background.png");
 const labels = ["Présentation", "Nos services", "Notre approche", "Contact"];
 const sectionIds = ["presentation", "services", "approche", "contact"];
 const serviceImages = [
-  "/images/card_service_evennentiel.jpeg",
-  "/images/card_service_gardiennage.jpg",
-  "/images/card_service_controle-acces.png",
-  "/images/card_service_securite-incendie.jpeg",
+  sitePath("/images/card_service_evennentiel.jpeg"),
+  sitePath("/images/card_service_gardiennage.jpg"),
+  sitePath("/images/card_service_controle-acces.png"),
+  sitePath("/images/card_service_securite-incendie.jpeg"),
 ];
 const serviceDetailIds = [
   "securite-evenementielle-title",
@@ -269,7 +270,7 @@ export function Presentation() {
                       </a>
                       <a
                         className="service-detail-card-link"
-                        href={`/services#${serviceDetailIds[i]}`}
+                href={sitePath(`/services#${serviceDetailIds[i]}`)}
                       >
                         En savoir plus <ArrowUpRight size={16} />
                       </a>
@@ -413,8 +414,8 @@ export function Presentation() {
         <div className="footer-bottom">
           <span>© 2026 B.F.C. SÉCURITÉ PRIVÉE</span>
           <div>
-            <a href="/mentions-legales">Mentions légales</a>
-            <a href="/politique-de-confidentialite">
+            <a href={sitePath("/mentions-legales")}>Mentions légales</a>
+            <a href={sitePath("/politique-de-confidentialite")}>
               Politique de confidentialité
             </a>
           </div>

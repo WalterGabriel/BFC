@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Flame, ShieldCheck, Users, Eye, Lightbulb } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { openMailto } from "@/lib/contact-links";
+import { sitePath } from "@/lib/site-path";
 
 const eventMissions = [
   "Surveillance des espaces et des périmètres confiés.",
@@ -136,8 +137,8 @@ function ServiceFooter() {
       <div className="footer-bottom">
         <span>© 2026 B.F.C. SÉCURITÉ PRIVÉE</span>
         <div>
-          <a href="/mentions-legales">Mentions légales</a>
-          <a href="/politique-de-confidentialite">Politique de confidentialité</a>
+          <a href={sitePath("/mentions-legales")}>Mentions légales</a>
+          <a href={sitePath("/politique-de-confidentialite")}>Politique de confidentialité</a>
         </div>
         <span>LA QUALITÉ AVANT LA QUANTITÉ.</span>
       </div>
@@ -156,7 +157,7 @@ export function ServicesDetail() {
           <p className="services-detail-lead">
             B.F.C. Sécurité Privée conçoit, dimensionne et déploie des solutions de sécurité cohérentes, proportionnées et adaptées à chaque environnement.
           </p>
-          <a className="services-detail-back" href="/#services">
+          <a className="services-detail-back" href={sitePath("/#services")}>
             <ArrowLeft size={16} /> Revenir à nos domaines d’intervention
           </a>
         </section>

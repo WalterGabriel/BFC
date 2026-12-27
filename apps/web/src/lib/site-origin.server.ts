@@ -1,7 +1,7 @@
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '0.0.0.0', '[::1]']);
 const BUILD_ORIGIN = import.meta.env.PUBLIC_SITE_ORIGIN?.trim() || 'https://www.bfc-securite-privee.fr';
 
-const configuredOrigin = (): string | undefined => {
+export const configuredOrigin = (): string | undefined => {
 	const value = BUILD_ORIGIN;
 
 	if (!value) {
@@ -15,7 +15,9 @@ const configuredOrigin = (): string | undefined => {
 			return undefined;
 		}
 
-		return url.origin;
+		const pathname = url.pathname.replace(/\/+$/u, '');
+
+		return `${url.origin}${pathname}`;
 	} catch {
 		return undefined;
 	}

@@ -29,3 +29,13 @@ Il contient notamment :
 - les images et fichiers JavaScript/CSS dans `assets/`.
 
 Le dossier `dist/apps/web/server/` n'est pas nécessaire pour cette version.
+
+## Publication sur GitHub Pages
+
+La branche contient également le workflow
+`.github/workflows/deploy-static-export.yml`. Après avoir poussé cette branche
+sur GitHub, activez `Settings > Pages > Source: GitHub Actions`. Chaque push sur
+`static-export` construira puis publiera automatiquement `dist/apps/web/client/`.
+
+Le workflow détecte automatiquement l'URL GitHub Pages et son éventuel chemin
+de projet (`/BFC/`), afin d'adapter les liens, images et feuilles de style.

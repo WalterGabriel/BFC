@@ -9,15 +9,16 @@ import {
 } from "react-router";
 import type { Route } from "./+types/root";
 import stylesheet from "@/index.css?url";
-import { siteOrigin } from "@/lib/site-origin.server";
+import { configuredOrigin, siteOrigin } from "@/lib/site-origin.server";
+import { sitePath } from "@/lib/site-path";
 import { aiReadinessEnabled } from "virtual:horizons-ai-readiness";
 import { HorizonsPreviewScripts } from "./horizons-preview-scripts";
 
-const BUILD_SITE_ORIGIN = import.meta.env.PUBLIC_SITE_ORIGIN?.trim() || "https://www.bfc-securite-privee.fr";
+const BUILD_SITE_ORIGIN = configuredOrigin() || "https://www.bfc-securite-privee.fr";
 
 export const links: Route.LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet, precedence: "default" },
-  { rel: "icon", href: "/favicon.webp", type: "image/webp" },
+  { rel: "icon", href: sitePath("/favicon.webp"), type: "image/webp" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",

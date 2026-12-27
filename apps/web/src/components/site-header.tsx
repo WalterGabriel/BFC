@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { openMailto } from "@/lib/contact-links";
+import { sitePath } from "@/lib/site-path";
 
 const labels = ["Présentation", "Nos services", "Notre approche", "Contact"];
 const sectionIds = ["presentation", "services", "approche", "contact"];
@@ -64,7 +65,7 @@ export function SiteHeader() {
 
   return (
     <header className="header">
-      <a className="brand" href="/#presentation" aria-label="B.F.C. Sécurité Privée — Accueil">
+      <a className="brand" href={sitePath("/#presentation")} aria-label="B.F.C. Sécurité Privée — Accueil">
         <ShieldCheck size={38} />
         <span>B.F.C.<small>SÉCURITÉ PRIVÉE</small></span>
       </a>

@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { openMailto } from "@/lib/contact-links";
+import { sitePath } from "@/lib/site-path";
 
 type Section = {
   title: string;
@@ -21,11 +22,11 @@ export function LegalPage({ eyebrow, title, intro, sections, updated }: LegalPag
       <>
         <SiteHeader />
         <header className="legal-header" style={{ display: "none" }}>
-        <a className="brand" href="/" aria-label="B.F.C. Sécurité Privée — Accueil">
+        <a className="brand" href={sitePath("/")} aria-label="B.F.C. Sécurité Privée — Accueil">
           <ShieldCheck size={38} />
           <span>B.F.C.<small>SÉCURITÉ PRIVÉE</small></span>
         </a>
-        <a className="button" href="/">
+        <a className="button" href={sitePath("/")}>
           Retour à l’accueil <ArrowLeft size={16} />
         </a>
         </header>
@@ -51,7 +52,7 @@ export function LegalPage({ eyebrow, title, intro, sections, updated }: LegalPag
         </div>
 
         {updated && <p className="legal-updated">{updated}</p>}
-        <a className="legal-back-link" href="/">
+        <a className="legal-back-link" href={sitePath("/")}>
           <ArrowLeft size={16} /> Revenir à la page d’accueil
         </a>
       </main>
@@ -69,8 +70,8 @@ export function LegalPage({ eyebrow, title, intro, sections, updated }: LegalPag
         <div className="footer-bottom">
           <span>© 2026 B.F.C. SÉCURITÉ PRIVÉE</span>
           <div>
-            <a href="/mentions-legales">Mentions légales</a>
-            <a href="/politique-de-confidentialite">Politique de confidentialité</a>
+            <a href={sitePath("/mentions-legales")}>Mentions légales</a>
+            <a href={sitePath("/politique-de-confidentialite")}>Politique de confidentialité</a>
           </div>
           <span>LA QUALITÉ AVANT LA QUANTITÉ.</span>
         </div>
