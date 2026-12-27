@@ -59,7 +59,7 @@ export function SiteHeader() {
       target.scrollIntoView({ behavior: "smooth" });
       return;
     }
-    window.location.href = `/#${sectionId}`;
+    window.location.href = sitePath(`/#${sectionId}`);
   };
 
   return (
