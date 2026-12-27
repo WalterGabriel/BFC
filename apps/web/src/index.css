@@ -1237,7 +1237,7 @@ a.button:hover {
   --line: #483234;
   --muted: #c6a0a2;
   --menu: #f9f6f6;
-  --rose: #ef7d82;
+  --rose: #bb2d34;
   --deep-rose: #d6555b;
   --text-on-menu: #594345;
   --white: #ffffff;
@@ -1946,6 +1946,31 @@ h2 {
     margin-top: 12px;
   }
   .services article .service-card-actions > a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 700px) {
+  .landing-slide .actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--content-gap) / 2);
+    flex-wrap: nowrap;
+  }
+  .landing-slide .actions .text-button {
+    width: 100%;
+    min-height: 58px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 13px 12px;
+    border: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    text-decoration: none;
+  }
+  .landing-slide .actions .text-button:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
