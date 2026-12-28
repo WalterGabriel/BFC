@@ -195,10 +195,10 @@ export function Presentation() {
         >
           <div className="wide">
             <p className="kicker">02 / NOS DOMAINES D’INTERVENTION</p>
-            <h1>
+            <h2 className="slide-heading">
               Une protection adaptée
               <br />à <em>vos besoins.</em>
-            </h1>
+            </h2>
             <p className="lead">
               Vos établissements, vos événements, vos biens.
             </p>
@@ -304,11 +304,11 @@ export function Presentation() {
         >
           <div className="wide">
             <p className="kicker">03 / NOTRE APPROCHE</p>
-            <h1>
+            <h2 className="slide-heading">
               La sécurité
               <br />
               <em>ne s’improvise pas.</em>
-            </h1>
+            </h2>
             <p>
               Elle s’analyse, se conçoit, se dimensionne, se prépare, s’organise
               et se contrôle.
@@ -345,11 +345,11 @@ export function Presentation() {
         >
           <div className="wide contact">
             <p className="kicker">04 / CONTACT PROFESSIONNEL</p>
-            <h1>
+            <h2 className="slide-heading">
               Parlons de
               <br />
               <em>votre sécurité.</em>
-            </h1>
+            </h2>
             <p className="lead">
               Chaque mission commence par une compréhension précise de vos
               besoins.
