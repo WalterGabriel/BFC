@@ -1800,6 +1800,20 @@ h2 {
   line-height: var(--type-button-line);
   letter-spacing: var(--type-button-tracking);
 }
+.presentation .slide-heading {
+  margin: 0 0 25px;
+  font-family: var(--font-heading);
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line);
+  letter-spacing: var(--type-h1-tracking);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+}
+.presentation .slide-heading em {
+  font-style: normal;
+  font-weight: var(--weight-semibold);
+  color: var(--rose);
+}
 @media (max-width: 900px) {
   :root {
     --type-body-size: 17px;
