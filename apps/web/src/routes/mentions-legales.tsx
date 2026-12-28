@@ -1,11 +1,22 @@
 import type { Route } from "./+types/mentions-legales";
 import { LegalPage, MailLink } from "@/components/legal/legal-page";
-import { seo } from "@/lib/seo";
+import { absoluteUrl, seo, siteOriginFrom } from "@/lib/seo";
+import { sitePath } from "@/lib/site-path";
 
 export function meta({ matches, location }: Route.MetaArgs) {
+  const origin = siteOriginFrom(matches);
+
   return seo({ matches, location }, {
-    title: "Mentions légales — B.F.C. Sécurité Privée",
-    description: "Mentions légales de B.F.C. Sécurité Privée, société de sécurité privée basée à Héricourt.",
+    title: "Mentions légales | B.F.C. Sécurité Privée",
+    description: "Mentions légales, identité et informations réglementaires de B.F.C. Sécurité Privée, société de sécurité privée basée à Héricourt.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl(origin, "/") },
+        { "@type": "ListItem", position: 2, name: "Mentions légales", item: absoluteUrl(origin, "/mentions-legales") },
+      ],
+    },
   });
 }
 
