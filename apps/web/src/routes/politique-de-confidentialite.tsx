@@ -1,11 +1,21 @@
 import type { Route } from "./+types/politique-de-confidentialite";
 import { LegalPage, MailLink } from "@/components/legal/legal-page";
-import { seo } from "@/lib/seo";
+import { absoluteUrl, seo, siteOriginFrom } from "@/lib/seo";
 
 export function meta({ matches, location }: Route.MetaArgs) {
+  const origin = siteOriginFrom(matches);
+
   return seo({ matches, location }, {
-    title: "Politique de confidentialité — B.F.C. Sécurité Privée",
-    description: "Politique de confidentialité et protection des données personnelles de B.F.C. Sécurité Privée.",
+    title: "Politique de confidentialité | B.F.C. Sécurité Privée",
+    description: "Politique de confidentialité et protection des données personnelles de B.F.C. Sécurité Privée, société basée à Héricourt.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl(origin, "/") },
+        { "@type": "ListItem", position: 2, name: "Politique de confidentialité", item: absoluteUrl(origin, "/politique-de-confidentialite") },
+      ],
+    },
   });
 }
 
