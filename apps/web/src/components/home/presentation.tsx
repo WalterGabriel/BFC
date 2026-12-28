@@ -33,7 +33,10 @@ export function Presentation() {
   const [serviceSlide, setServiceSlide] = useState(0);
   const serviceTouchStart = useRef<number | null>(null);
   const changeServiceSlide = (direction: 1 | -1) => {
-    setServiceSlide((current) => Math.max(0, Math.min(3, current + direction)));
+    setServiceSlide(
+      (current) =>
+        (current + direction + serviceImages.length) % serviceImages.length,
+    );
   };
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".header");
@@ -234,6 +237,19 @@ export function Presentation() {
                 changeServiceSlide(distance < 0 ? 1 : -1);
               }}
             >
+              <div
+                className="services-slide-counter"
+                aria-live="polite"
+                aria-label={`Service ${serviceSlide + 1} sur ${serviceImages.length}`}
+              >
+                {serviceImages.map((_, index) => (
+                  <span
+                    key={index}
+                    className={index === serviceSlide ? "active" : undefined}
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
               <div
                 className="services-track"
                 style={{ transform: `translateX(-${serviceSlide * 100}%)` }}

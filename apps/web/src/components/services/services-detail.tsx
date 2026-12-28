@@ -147,6 +147,23 @@ function ServiceFooter() {
 }
 
 export function ServicesDetail() {
+  const scrollToService = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    id: string,
+  ) => {
+    event.preventDefault();
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    target.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "start",
+    });
+    window.history.pushState(null, "", `#${id}`);
+  };
+
   return (
     <>
       <SiteHeader />
@@ -163,19 +180,31 @@ export function ServicesDetail() {
         </section>
 
         <nav className="services-detail-nav" aria-label="Services et compétences">
-          <a href="#securite-evenementielle">
+          <a
+            href="#securite-evenementielle"
+            onClick={(event) => scrollToService(event, "securite-evenementielle")}
+          >
             <span className="service-detail-nav-number">01</span>
             <span className="service-detail-nav-label">Sécurité événementielle</span>
           </a>
-          <a href="#surveillance-gardiennage">
+          <a
+            href="#surveillance-gardiennage"
+            onClick={(event) => scrollToService(event, "surveillance-gardiennage")}
+          >
             <span className="service-detail-nav-number">02</span>
             <span className="service-detail-nav-label">Surveillance humaine et gardiennage</span>
           </a>
-          <a href="#ingenierie-conseil">
+          <a
+            href="#ingenierie-conseil"
+            onClick={(event) => scrollToService(event, "ingenierie-conseil")}
+          >
             <span className="service-detail-nav-number">03</span>
             <span className="service-detail-nav-label">Ingénierie et conseil en sécurité</span>
           </a>
-          <a href="#securite-incendie">
+          <a
+            href="#securite-incendie"
+            onClick={(event) => scrollToService(event, "securite-incendie")}
+          >
             <span className="service-detail-nav-number">04</span>
             <span className="service-detail-nav-label">Sécurité incendie et assistance à personnes</span>
           </a>
