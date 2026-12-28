@@ -277,7 +277,9 @@ h2 {
     display: none !important;
   }
   .header nav button {
-    transition: color 0.25s ease, letter-spacing 0.25s ease;
+    transition:
+      color 0.25s ease,
+      letter-spacing 0.25s ease;
   }
   .header nav button:hover,
   .header nav button:focus-visible {
@@ -546,6 +548,9 @@ h1 em {
   max-width: 100%;
   min-width: 0;
 }
+.services-slide-counter {
+  display: none;
+}
 @media (min-width: 701px) and (max-width: 1024px) {
   .services {
     display: block;
@@ -567,8 +572,7 @@ h1 em {
     width: 100%;
     aspect-ratio: 4 / 3;
     padding: 32px;
-    border-right: 0;
-    border-bottom: 0;
+    border: 2px solid var(--line);
   }
 }
 
@@ -824,14 +828,16 @@ h1 em {
   aspect-ratio: 2 / 3;
   min-height: 0;
   min-width: 0;
+  box-sizing: border-box;
   overflow: hidden;
   color: var(--white);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
   padding: 25px;
-  border-right: 2px solid var(--line);
+  border: 2px solid var(--line);
   background: var(--white);
+  transition: border-color 0.2s ease;
 }
 .services article:nth-child(1) {
   background-position: center;
@@ -849,8 +855,30 @@ h1 em {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -2;
+  background-image: inherit;
+  background-position: inherit;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+  will-change: transform;
+}
+.services article::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(1, 1, 1, 0.25), rgba(1, 1, 1, 0.82));
+  background: linear-gradient(180deg, rgba(1, 1, 1, 0.01), rgba(1, 1, 1, 0.5));
+}
+@media (hover: hover) and (pointer: fine) {
+  .services article:hover::before {
+    transform: scale(1.04);
+  }
+  .services article:hover {
+    border-color: var(--red);
+  }
 }
 .services article > * {
   position: relative;
@@ -862,9 +890,6 @@ h1 em {
 }
 .services article a {
   margin-top: 0;
-}
-.services article:last-child {
-  border: 0;
 }
 .services svg {
   display: block;
@@ -1155,7 +1180,7 @@ a.button:hover {
     grid-template-columns: repeat(2, 1fr);
   }
   .services article {
-    border-bottom: 1px solid var(--line);
+    border: 2px solid var(--line);
   }
   .method {
     grid-template-columns: repeat(2, 1fr);
@@ -1198,7 +1223,7 @@ a.button:hover {
     grid-template-columns: 1fr;
   }
   .services article {
-    border-right: 0;
+    border: 2px solid var(--line);
   }
   .slide-index {
     gap: 8px;
@@ -1495,6 +1520,10 @@ footer {
 }
 .landing-slide .text-button {
   color: var(--menu);
+  transition: color 0.2s ease;
+}
+.landing-slide .text-button:hover {
+  color: var(--rose);
 }
 .landing-slide .lead {
   font-size: 17px;
@@ -1532,7 +1561,7 @@ footer {
     object-position: 65% center;
   }
   .landing-slide:after {
-    background: linear-gradient(90deg, rgba(1, 1, 1, 0.95), rgba(1, 1, 1, 0.6));
+    background: linear-gradient(90deg, rgba(1, 1, 1, 0.95), rgba(1, 1, 1, 0.4));
   }
   .header nav button {
     min-height: 44px;
@@ -1778,9 +1807,30 @@ h2 {
     --type-button-size: 16px;
   }
   .services {
+    position: relative;
     display: block;
     overflow: hidden;
     touch-action: pan-y;
+  }
+  .services-slide-counter {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+  }
+  .services-slide-counter span {
+    width: 11px;
+    height: 11px;
+    box-sizing: border-box;
+    border: 1px solid var(--white);
+    background: transparent;
+  }
+  .services-slide-counter span.active {
+    background: var(--white);
   }
   .services-track {
     display: flex;
@@ -1792,8 +1842,7 @@ h2 {
     flex: 0 0 100%;
     width: 100%;
     aspect-ratio: 4 / 3;
-    border-right: 0;
-    border-bottom: 0;
+    border: 2px solid var(--line);
   }
 }
 @media (max-width: 700px) {
