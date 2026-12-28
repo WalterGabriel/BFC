@@ -3,7 +3,7 @@ name: Deploy static export to GitHub Pages
 on:
   push:
     branches:
-      - static-export
+      - main
   workflow_dispatch:
 
 permissions:

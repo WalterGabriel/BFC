@@ -1,6 +1,9 @@
 # Export statique
 
-Cette branche (`static-export`) produit une version sans serveur Node.js,
+La version avec serveur Node.js est conservée dans la branche `ssr`, afin de
+maintenir les deux variantes du projet.
+
+Cette branche (`main`) produit une version sans serveur Node.js,
 destinée à un hébergement Web classique, notamment OVH.
 
 ## Générer l'export
@@ -33,9 +36,9 @@ Le dossier `dist/apps/web/server/` n'est pas nécessaire pour cette version.
 ## Publication sur GitHub Pages
 
 La branche contient également le workflow
-`.github/workflows/deploy-static-export.yml`. Après avoir poussé cette branche
-sur GitHub, activez `Settings > Pages > Source: GitHub Actions`. Chaque push sur
-`static-export` construira puis publiera automatiquement `dist/apps/web/client/`.
+`.github/workflows/deploy-static-export.yml`. Après avoir poussé `main` sur
+GitHub, activez `Settings > Pages > Source: GitHub Actions`. Chaque push sur
+`main` construira puis publiera automatiquement `dist/apps/web/client/`.
 
 Le workflow détecte automatiquement l'URL GitHub Pages et son éventuel chemin
 de projet (`/BFC/`), afin d'adapter les liens, images et feuilles de style.
