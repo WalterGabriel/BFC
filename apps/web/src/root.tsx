@@ -14,7 +14,7 @@ import { sitePath } from "@/lib/site-path";
 import { aiReadinessEnabled } from "virtual:horizons-ai-readiness";
 import { HorizonsPreviewScripts } from "./horizons-preview-scripts";
 
-const BUILD_SITE_ORIGIN = configuredOrigin() || "https://www.bfc-securite-privee.fr";
+const BUILD_SITE_ORIGIN = configuredOrigin() || "https://bfc-securite-privee.fr";
 
 export const links: Route.LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet, precedence: "default" },

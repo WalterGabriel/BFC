@@ -1,5 +1,5 @@
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '0.0.0.0', '[::1]']);
-const BUILD_ORIGIN = import.meta.env.PUBLIC_SITE_ORIGIN?.trim() || 'https://www.bfc-securite-privee.fr';
+const BUILD_ORIGIN = import.meta.env.PUBLIC_SITE_ORIGIN?.trim() || 'https://bfc-securite-privee.fr';
 
 export const configuredOrigin = (): string | undefined => {
 	const value = BUILD_ORIGIN;

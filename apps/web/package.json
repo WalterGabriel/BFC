@@ -6,6 +6,7 @@
 	"scripts": {
 		"dev": "node --conditions=development --env-file-if-exists=.env -e \"process.env.NODE_ENV='development'; import('./server.ts')\"",
 		"build": "node scripts/clean-static-export.mjs && react-router build && node scripts/normalize-static-export.mjs",
+		"export:ovh": "node scripts/export-ovh.mjs",
 		"start": "node --env-file-if-exists=.env -e \"process.env.PORT ??= '3000'; import('./server.ts')\"",
 		"lint": "oxlint -c .oxlintrc.json --threads=1 --format default",
 		"typecheck": "react-router typegen && tsc --noEmit --singleThreaded"

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const appDirectory = path.dirname(fileURLToPath(import.meta.url));
 const clientDirectory = path.resolve(appDirectory, '../../../dist/apps/web/client');
-const publicOrigin = (process.env.PUBLIC_SITE_ORIGIN || 'https://www.bfc-securite-privee.fr').trim().replace(/\/$/, '');
+const publicOrigin = (process.env.PUBLIC_SITE_ORIGIN || 'https://bfc-securite-privee.fr').trim().replace(/\/$/, '');
 const configuredBasePath = (process.env.PUBLIC_BASE_PATH || '').trim();
 const publicBasePath = configuredBasePath && configuredBasePath !== '/'
 	? `/${configuredBasePath.replace(/^\/+/, '').replace(/\/+$/, '')}`
