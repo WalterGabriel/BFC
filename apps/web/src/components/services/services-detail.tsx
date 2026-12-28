@@ -173,8 +173,8 @@ export function ServicesDetail() {
           <p className="services-detail-lead">
             B.F.C. Sécurité Privée conçoit, dimensionne et déploie des solutions de sécurité cohérentes, proportionnées et adaptées à chaque environnement.
           </p>
-          <a className="services-detail-back" href="/#services">
-            <ArrowLeft size={16} /> Revenir à nos domaines d’intervention
+          <a className="services-detail-back" href={sitePath("/")}>
+            <ArrowLeft size={16} /> Revenir à l’accueil
           </a>
         </section>
 
