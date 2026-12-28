@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Flame, ShieldCheck, Users, Eye, Lightbulb } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp, Flame, ShieldCheck, Users, Eye, Lightbulb } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { openMailto } from "@/lib/contact-links";
 import { sitePath } from "@/lib/site-path";
@@ -98,6 +98,20 @@ type ServiceSectionProps = {
   children: React.ReactNode;
 };
 
+const scrollToTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  event.preventDefault();
+  const target = document.getElementById("services-top");
+  if (!target) return;
+
+  target.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+    block: "start",
+  });
+  window.history.pushState(null, "", "#services-top");
+};
+
 function ServiceSection({ number, id, eyebrow, title, icon: Icon, children }: ServiceSectionProps) {
   return (
     <section className="service-detail-section" id={id}>
@@ -109,6 +123,9 @@ function ServiceSection({ number, id, eyebrow, title, icon: Icon, children }: Se
           <h2 id={`${id}-title`}>{title}</h2>
         </div>
         {children}
+        <a className="services-detail-back service-detail-top-link" href="#services-top" onClick={scrollToTop}>
+          <ArrowUp size={16} /> Retour en haut
+        </a>
       </div>
     </section>
   );
@@ -167,7 +184,7 @@ export function ServicesDetail() {
   return (
     <>
       <SiteHeader />
-      <main className="services-detail-page">
+      <main className="services-detail-page" id="services-top">
         <section className="services-detail-hero">
           <p className="kicker">NOS SERVICES ET COMPÉTENCES</p>
           <h1>Des dispositifs de sécurité pensés pour <em>vos enjeux.</em></h1>
