@@ -276,6 +276,14 @@ h2 {
   .mobile-menu-close {
     display: none !important;
   }
+  .header nav button {
+    transition: color 0.25s ease, letter-spacing 0.25s ease;
+  }
+  .header nav button:hover,
+  .header nav button:focus-visible {
+    color: var(--rose);
+    letter-spacing: 0.06em;
+  }
 }
 .header nav {
   display: flex;
